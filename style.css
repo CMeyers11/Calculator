@@ -1,0 +1,47 @@
+* {
+    display: flex;
+}
+
+body {
+    background-color: black;
+    align-items: center;
+    justify-content: center;
+}
+
+#calc {
+    background-color: purple;
+    border: 2px solid black;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#display-window {
+    background-color: white;
+    border: 2px solid black;
+    width: 20px;
+    height: 30px;
+}
+
+#button-section {
+    flex-direction: row;
+}
+
+#left-body, 
+#right-body {
+    flex-direction: column;
+}
+
+
+button {
+    background-color: grey;
+    color: white;
+    border: 2px solid black;
+}
+
+.row {
+    align-items: center;
+    justify-content: space-evenly;
+    flex-direction: row;
+}
+

@@ -7,35 +7,37 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id = calc-body>
-        <div id="left-body">
-            <div id="window"></div>
-            <div class = row>
-                <button class='number'>1</button>
-                <button class='number'>2</button>
-                <button class='number'>3</button>
+    <div id = calc>
+        <div id="display-window"></div>
+        <div id= "button-section">
+            <div id="left-body">
+                <div class = row>
+                    <button class='number'>1</button>
+                    <button class='number'>2</button>
+                    <button class='number'>3</button>
+                </div>
+                <div class = row>
+                    <button class='number'>4</button>
+                    <button class='number'>5</button>
+                    <button class='number'>6</button>
+                </div>
+                <div class = row>
+                    <button class='number'>7</button>
+                    <button class='number'>8</button>
+                    <button class='number'>9</button>
+                </div>
+                <div class = row>
+                    <button id='back'>Back</button>
+                    <button id='clear'>Clear</button>
+                    <button id='equal'>Equal</button>
+                </div>
             </div>
-            <div class = row>
-                <button class='number'>4</button>
-                <button class='number'>5</button>
-                <button class='number'>6</button>
+            <div id="right-body">
+                <button class = operator id="plus">+</button>
+                <button class = operator id="minus">-</button>
+                <button class = operator id="times">*</button>
+                <button class = operator id="divide">/</button>
             </div>
-            <div class = row>
-                <button class='number'>7</button>
-                <button class='number'>8</button>
-                <button class='number'>9</button>
-            </div>
-            <div class = row>
-                <button id='back'>Back</button>
-                <button id='clear'>Clear</button>
-                <button id='equal'>Equal</button>
-            </div>
-        </div>
-        <div id="right-body">
-            <button class = operator id="plus">+</button>
-            <button class = operator id="minus">-</button>
-            <button class = operator id="times">*</button>
-            <button class = operator id="divide">/</button>
         </div>
     </div>
     <script src="script.js"></script>
