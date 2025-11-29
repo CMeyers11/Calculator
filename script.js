@@ -26,7 +26,7 @@ const buttons = document.querySelectorAll('button');
 const numberButtons = document.querySelectorAll('.number');
 const numbersAndOperators = document.querySelectorAll('.number','.operator');
 const equalsButton = document.querySelector('#equal');
-const displayLines = document.querySelectorAll('#display-line');
+const displayLines = document.querySelectorAll('.display-line');
 
 // Takes pushes the display lines up one, designed to be used after equals is pressed. Display line 1 (position 0) will 
 // update after every expression update so no need to have new line as an argument

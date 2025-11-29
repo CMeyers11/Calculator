@@ -13,7 +13,7 @@ User flow starting from blank:
 
 //-- Create nodes
 const buttons = document.querySelectorAll('button');
-let displayLines = document.querySelectorAll('#display-line');
+const displayLines = document.querySelectorAll('.display-line');
 
 // Event listeners
 
@@ -56,8 +56,9 @@ function solve(displayLineArray) {
 }
 
 function pushDisplay(displayLineArray,solution) {
-  for(let i = displayLineArray.length-1; i>0;i--) {
-        displayLineArray[i].textContent = displayLineArray[i-1].textContent;
+    for(let i = displayLineArray.length-1; i>1; i--) {
+        displayLineArray[i].textContent = displayLineArray[i-2].textContent;
     }
-    displayLineArray[0] = "";
+    displayLineArray[1].textContent = solution;
+    displayLineArray[0].textContent = "";
 }
