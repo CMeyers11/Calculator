@@ -22,6 +22,7 @@ On number or operator button click:
 On clear click:
     Overwrite expression array as empty array
 */
+const buttons = document.querySelectorAll('button');
 const numberButtons = document.querySelectorAll('.number');
 const numbersAndOperators = document.querySelectorAll('.number','.operator');
 const equalsButton = document.querySelector('#equal');
@@ -70,14 +71,18 @@ equalsButton.addEventListener('click', () => {
     pushDisplay(displayLines);
 })
 
-function updateDisplayLine(displayLineArray,clickedCharacter,expressionArray) {
+
+
+
+function updateDisplayLine(displayLineArray,clickedCharacter) {
     characterValue = clickedCharacter.textContent;
 }
 
 //let example = ["1", "+", "4"];
 //alert(solve(example));
 
-/* User flow starting from blank:
+/* 
+User flow starting from blank:
     Press a number ->  (event listener for click on a number)
         expressionArray updates to contain the number (Function 1: storeInArray)
         displayWindowLine 0 updates with a string showing the expression (Function 2: updateDisplayLine)
@@ -88,4 +93,17 @@ function updateDisplayLine(displayLineArray,clickedCharacter,expressionArray) {
             displayWindowLine 1 updates with solution
             displayWindowLine 0 is cleared
 
+*/
+
+/*
+buttons.foreach(element => {
+    element.addEventListener('click', event => {
+        let clickedElement = event.target
+        if (clickedElement.id === "equal") {
+            
+        }
+
+    })
+}
+)
 */
