@@ -26,16 +26,13 @@ const numberButtons = document.querySelectorAll('.number');
 const numbersAndOperators = document.querySelectorAll('.number','.operator');
 const equalsButton = document.querySelector('#equal');
 const displayLines = document.querySelectorAll('#display-line');
-let expressionArray = [];
-let expressionString = "";
-let lastAnswer = "";
 
-// Takes pushes the display lines up one, designed to be used after equals is pressed
-function pushDisplay(currentDisplayArray,newLine) {
-    for(let i = currentDisplayArray.length-1; i>1;i--) {
+// Takes pushes the display lines up one, designed to be used after equals is pressed. Display line 1 (position 0) will 
+// update after every expression update so no need to have new line as an argument
+function pushDisplay(currentDisplayArray) {
+    for(let i = currentDisplayArray.length-1; i>0;i--) {
         currentDisplayArray[i].textContent = currentDisplayArray[i-1].textContent;
     }
-    currentDisplayArray[1] = newLine;
     currentDisplayArray[0] = "";
 }
 
@@ -43,7 +40,7 @@ function pushDisplay(currentDisplayArray,newLine) {
 function solve(expressionArray) {
     let expressionString = expressionArray.join("");
     let result = new Function(`return ${expressionString}`) ();
-    return [result, expressionString];
+    return result;
 }
 
 // Takes an element and updates the existing expression array checking if we are updating the last answer or starting fresh
@@ -61,15 +58,16 @@ function storeinArray(element,existingArray,lastAnswer) {
 
 numbersAndOperators.forEach(element => {
     element.addEventListener('click', () => {
+        let expressionArray = displayLines[0].textContent.split;
+        let lastAnswer = displayLines[1].textContent;
         storeinArray(element,expressionArray,lastAnswer);
     })
 })
 
 equalsButton.addEventListener('click', () => {
     let solveResult = solve(expressionArray);
-    lastAnswer = solveResult[0];
-    expressionString = solveResult[1];
-    pushDisplay(displayLines,lastAnswer);
+    lastAnswer = solveResult;
+    pushDisplay(displayLines);
 })
 
 function updateDisplayLine(displayLineArray,clickedCharacter,expressionArray) {
@@ -79,3 +77,15 @@ function updateDisplayLine(displayLineArray,clickedCharacter,expressionArray) {
 //let example = ["1", "+", "4"];
 //alert(solve(example));
 
+/* User flow starting from blank:
+    Press a number ->  (event listener for click on a number)
+        expressionArray updates to contain the number (Function 1: storeInArray)
+        displayWindowLine 0 updates with a string showing the expression (Function 2: updateDisplayLine)
+    Press equals -> (event listener for click on equals)
+        expressionArray is evaluated to return a number (Function 3: solve)
+        Display window updates (function 4: pushDisplay)
+            displayWindowLine 2 updates with expression from line 0
+            displayWindowLine 1 updates with solution
+            displayWindowLine 0 is cleared
+
+*/
