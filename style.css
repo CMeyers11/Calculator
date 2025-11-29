@@ -5,7 +5,6 @@
 body {
     background-color: black;
     align-items: center;
-    justify-content: center;
 }
 
 #calc {
@@ -21,6 +20,7 @@ body {
     border: 2px solid black;
     width: 20px;
     height: 30px;
+    flex-direction: row;
 }
 
 #button-section {
