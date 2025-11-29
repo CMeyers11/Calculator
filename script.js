@@ -24,18 +24,29 @@ On clear click:
 */
 const numberButtons = document.querySelectorAll('.number');
 const numbersAndOperators = document.querySelectorAll('.number','.operator');
+const equalsButton = document.querySelector('#equal');
+const displayLines = document.querySelectorAll('#display-line');
 let expressionArray = [];
 let expressionString = "";
 let lastAnswer = "";
+
+// Takes pushes the display lines up one, designed to be used after equals is pressed
+function pushDisplay(currentDisplayArray,newLine) {
+    for(let i = currentDisplayArray.length-1; i>1;i--) {
+        currentDisplayArray[i].textContent = currentDisplayArray[i-1].textContent;
+    }
+    currentDisplayArray[1] = newLine;
+    currentDisplayArray[0] = "";
+}
+
 // Takes an array as an argument, converts to string, and returns the value
-
-
 function solve(expressionArray) {
     let expressionString = expressionArray.join("");
     let result = new Function(`return ${expressionString}`) ();
     return [result, expressionString];
 }
 
+// Takes an element and updates the existing expression array checking if we are updating the last answer or starting fresh
 function storeinArray(element,existingArray,lastAnswer) {
     let arrayLength = existingArray.length;
     let elementValue = element.textContent;
@@ -50,10 +61,21 @@ function storeinArray(element,existingArray,lastAnswer) {
 
 numbersAndOperators.forEach(element => {
     element.addEventListener('click', () => {
-        storeinArray(element,expressionArray,lastAnswer)
+        storeinArray(element,expressionArray,lastAnswer);
     })
-
 })
+
+equalsButton.addEventListener('click', () => {
+    let solveResult = solve(expressionArray);
+    lastAnswer = solveResult[0];
+    expressionString = solveResult[1];
+    pushDisplay(displayLines,lastAnswer);
+})
+
+function updateDisplayLine(displayLineArray,clickedCharacter,expressionArray) {
+    characterValue = clickedCharacter.textContent;
+}
 
 //let example = ["1", "+", "4"];
 //alert(solve(example));
+
