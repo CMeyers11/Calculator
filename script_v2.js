@@ -25,6 +25,10 @@ buttons.forEach(element => {
             pushDisplay(displayLines,answer);
         } else if (clickedElement.classList.contains('number') || clickedElement.classList.contains('operator')) {
             updateDisplayLine(displayLines,clickedElement);
+        } else if (clickedElement.id === 'clear') {
+            clear(displayLines);
+        } else if (clickedElement.id === 'back') {
+            erase(displayLines);
         }
     })
 })
@@ -61,4 +65,19 @@ function pushDisplay(displayLineArray,solution) {
     }
     displayLineArray[1].textContent = solution;
     displayLineArray[0].textContent = "";
+}
+
+function clear(displayLineArray) {
+    displayLineArray[0].textContent = "";
+}
+
+function erase(displayLineArray) {
+    let expressionArray = displayLineArray[0].textContent.split('');
+    if(expressionArray.length === 1) {
+        expressionArray[0] = "";
+    } else {
+        expressionArray = expressionArray.splice(-1,1);
+    }
+    let expressionString = expressionArray.join('');
+    displayLineArray[0].textContent = expressionString;
 }
